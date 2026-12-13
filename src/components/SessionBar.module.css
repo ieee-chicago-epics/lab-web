@@ -1,0 +1,32 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  background: #111827;
+  color: #f9fafb;
+}
+
+.station {
+  font-weight: 600;
+}
+
+.status {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: #4b5563;
+}
+
+.available { background: #15803d; }
+.running { background: #1d4ed8; }
+.resetting { background: #b45309; }
+.charging { background: #7c3aed; }
+.needs_attention { background: #b91c1c; }
+.offline { background: #4b5563; }
+
+.timer {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.1rem;
+}

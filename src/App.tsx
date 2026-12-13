@@ -1,5 +1,5 @@
-import HomePage from './pages/HomePage'
+import StudentPage from './pages/StudentPage'
 
 export default function App() {
-  return <HomePage />
+  return <StudentPage />
 }
