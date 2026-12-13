@@ -6,6 +6,48 @@ High school students sign in from a school Chromebook, write Python code for a r
 
 ---
 
+## About the project
+
+The **Remote Robotics Learning Lab** lets high school students program real robots from anywhere, using only a school Chromebook and a web browser. The robots live in one lab. Students sign in, pick a robot, write Python in the browser, press Run and watch the robot move on a live camera feed. Between sessions every robot resets itself, so the lab runs **with no one in the room**.
+
+### The three tracks
+
+Students move through three kinds of robots, from beginner to advanced:
+
+| Track | Level | Stations | What's at each station | What students learn |
+|---|---|---|---|---|
+| **Maze Robot** | Entry | 5 | A Makeblock mBot2 | Motor control, sensors, line following, obstacle avoidance |
+| **Robotic Arm** | Intermediate | 3 | Two 6-axis SO-ARM101 arms (one leader, one follower) and a depth camera | Pick-and-place, inverse kinematics, leader/follower imitation learning |
+| **Self-Driving Vehicle** | Advanced | 3 | A self-built 1/10 scale RC truck with a Jetson Orin Nano Super, 360° LiDAR, a camera and wireless charging | SLAM navigation and deep-learning visual driving through an obstacle course |
+
+Students choose a track, and the system gives them any free station in it.
+
+### How the repos fit together
+
+| Repo | Role |
+|---|---|
+| [`lab-web`](https://github.com/ieee-chicago-epics/lab-web) | The website students, teachers and admins use |
+| [`lab-server`](https://github.com/ieee-chicago-epics/lab-server) | The backend: sign-in, sessions, code checks, station control, health and alerts |
+| [`lab-station`](https://github.com/ieee-chicago-epics/lab-station) | Runs on each robot's computer: runs student code safely, drives the robot and resets it |
+| [`lab-sdk`](https://github.com/ieee-chicago-epics/lab-sdk) | The Python library students use to control the robots |
+
+```
+ Student browser ──▶ lab-web ──▶ lab-server ──▶ lab-station (one per robot) ──▶ Robot
+                                                  runs student code that uses lab-sdk
+```
+
+### Design rules
+
+- **No human in the room.** Every station resets its robot and its surroundings, recharges, checks itself and recovers from crashes on its own. A person is only called when automatic recovery fails.
+- **A reset isn't done until it's verified.** A station is only offered to the next student after a camera check confirms everything is back at the start.
+- **Safety is enforced on the robot side.** Student code can only *ask* the robot to move. A trusted driver on the station enforces speed, position and time limits.
+- **Every run starts clean.** Student code runs in a fresh, locked-down container that is deleted afterwards.
+- **Every failure has a fallback:** take the station out of service safely and alert someone.
+
+The first milestone builds the full loop on the Robotic Arm, using a mock station until the hardware is ready. The Maze Robot and the Self-Driving Vehicle follow.
+
+---
+
 ## Where this fits
 
 ```
@@ -20,6 +62,27 @@ High school students sign in from a school Chromebook, write Python code for a r
 - This app runs **in the student's browser**. It's served as static files from the lab server.
 - It talks **only to `lab-server`**. It never talks to robots or stations directly.
 - Students write code using the functions from [`lab-sdk`](https://github.com/ieee-chicago-epics/lab-sdk).
+
+---
+
+## The finished repo
+
+When everything is built, `lab-web` is the one website for the lab. It works on a Chromebook (1366×768) in Chrome with nothing to install, and has these parts:
+
+- **Sign-in:** "Sign in with Google" with a school account.
+- **Choosing a robot:** the three tracks (Maze Robot, Robotic Arm, Self-Driving Vehicle) with their level and whether a robot is free. Students can join now or book a time slot from a calendar.
+- **Student page**, used for the whole session:
+  - **Code editor** (Monaco) with Python highlighting, starter templates, SDK autocomplete and a help panel for SDK functions.
+  - **Run, Stop and Reset robot** buttons that are only enabled when they can be used.
+  - **Output panel** with live program output, plus code errors shown clearly with line numbers.
+  - **Live video** of the robot (WebRTC).
+  - **Sensor dashboard** with charts of joint angles, distances, LiDAR readings and similar.
+  - **Session bar** with the track, the robot's live status and a countdown timer.
+  - **Session ended screen** that stops editing and offers to download the code.
+  - Reconnects on its own if the connection drops, without losing the student's view.
+- **Saved projects and run history,** so students can pick up where they left off.
+- **Teacher view:** class lists, bookings and student progress.
+- **Admin view:** every station's health and status, with remote reset and power-cycle.
 
 ---
 
