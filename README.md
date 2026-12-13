@@ -74,7 +74,8 @@ The full API is defined in the [`lab-server`](https://github.com/ieee-chicago-ep
 |---|---|
 | `GET /auth/login` | Start Google sign-in |
 | `GET /me` | Who is signed in |
-| `POST /sessions` | Join a station; returns station, session end time, video URL |
+| `GET /tracks` | The three tracks and whether each has a free robot |
+| `POST /sessions` | Join a track `{track_id}`; returns the station, track name, session end time, video URL |
 | `POST /sessions/{id}/runs` | Submit code to run |
 | `POST /runs/{id}/stop` | Stop a running program |
 | `POST /sessions/{id}/reset-robot` | Send the robot home |

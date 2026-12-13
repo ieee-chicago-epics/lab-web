@@ -6,7 +6,8 @@ const KEY = 'lab-session'
 export function loadSession(): LabSession | null {
   try {
     const session = JSON.parse(localStorage.getItem(KEY) ?? 'null') as LabSession | null
-    if (session && new Date(session.ends_at).getTime() > Date.now()) return session
+    // Sessions saved before track_name existed are dropped.
+    if (session?.track_name && new Date(session.ends_at).getTime() > Date.now()) return session
   } catch {
     // ignore bad data
   }

@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react'
-import type { Station } from '../types/api'
-import { getStations } from './client'
+import type { Track } from '../types/api'
+import { getTracks } from './client'
 
 const REFRESH_MS = 5000
 
-/** Station list from the backend, refreshed every few seconds. */
-export function useStations() {
-  const [stations, setStations] = useState<Station[] | null>(null)
+/** Tracks and their availability from the backend, refreshed every few seconds. */
+export function useTracks() {
+  const [tracks, setTracks] = useState<Track[] | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     let active = true
     async function refresh() {
       try {
-        const list = await getStations()
+        const list = await getTracks()
         if (active) {
-          setStations(list)
+          setTracks(list)
           setError(null)
         }
       } catch (e) {
@@ -30,5 +30,5 @@ export function useStations() {
     }
   }, [])
 
-  return { stations, error }
+  return { tracks, error }
 }

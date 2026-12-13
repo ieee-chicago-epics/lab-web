@@ -1,4 +1,4 @@
-import type { LabSession, Station } from '../types/api'
+import type { LabSession, Track } from '../types/api'
 
 // In development Vite forwards /api to the backend (see vite.config.ts).
 const BASE_URL = '/api'
@@ -32,10 +32,10 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   return data as T
 }
 
-export function getStations(): Promise<Station[]> {
-  return request('GET', '/stations')
+export function getTracks(): Promise<Track[]> {
+  return request('GET', '/tracks')
 }
 
-export function createSession(stationId: string): Promise<LabSession> {
-  return request('POST', '/sessions', { station_id: stationId })
+export function createSession(trackId: string): Promise<LabSession> {
+  return request('POST', '/sessions', { track_id: trackId })
 }

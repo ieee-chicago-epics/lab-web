@@ -4,7 +4,7 @@ import styles from './SessionBar.module.css'
 
 type Props = {
   stationName: string
-  status: StationStatus
+  status?: StationStatus // live robot status; arrives with the WebSocket stream later
   endsAt: Date
 }
 
@@ -26,7 +26,9 @@ export default function SessionBar({ stationName, status, endsAt }: Props) {
   return (
     <header className={styles.bar}>
       <span className={styles.station}>{stationName}</span>
-      <span className={`${styles.status} ${styles[status]}`}>{STATION_STATUS_LABELS[status]}</span>
+      {status && (
+        <span className={`${styles.status} ${styles[status]}`}>{STATION_STATUS_LABELS[status]}</span>
+      )}
       <span className={styles.timer} aria-label="Time remaining">
         {formatRemaining(endsAt.getTime() - now)}
       </span>

@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { createSession } from '../api/client'
 import { loadSession, saveSession } from '../api/savedSession'
-import { useStations } from '../api/useStations'
 import CodeEditor from '../components/CodeEditor'
-import JoinStation from '../components/JoinStation'
+import JoinTrack from '../components/JoinTrack'
 import OutputPanel from '../components/OutputPanel'
 import SessionBar from '../components/SessionBar'
 import VideoPanel from '../components/VideoPanel'
@@ -14,13 +13,12 @@ export default function StudentPage() {
   const [session, setSession] = useState<LabSession | null>(loadSession)
   const [joiningId, setJoiningId] = useState<string | null>(null)
   const [joinError, setJoinError] = useState<string | null>(null)
-  const { stations, error: stationsError } = useStations()
 
-  async function join(stationId: string) {
-    setJoiningId(stationId)
+  async function join(trackId: string) {
+    setJoiningId(trackId)
     setJoinError(null)
     try {
-      const newSession = await createSession(stationId)
+      const newSession = await createSession(trackId)
       saveSession(newSession)
       setSession(newSession)
     } catch (e) {
@@ -32,9 +30,7 @@ export default function StudentPage() {
 
   if (!session) {
     return (
-      <JoinStation
-        stations={stations}
-        stationsError={stationsError}
+      <JoinTrack
         joiningId={joiningId}
         joinError={joinError}
         onJoin={join}
@@ -42,13 +38,9 @@ export default function StudentPage() {
     )
   }
 
-  const station = stations?.find((s) => s.id === session.station_id)
-  const status = station?.status ?? 'offline'
-  const stationName = station?.track_name ?? ''
-
   return (
     <div className={styles.page}>
-      <SessionBar stationName={stationName} status={status} endsAt={new Date(session.ends_at)} />
+      <SessionBar stationName={session.track_name} endsAt={new Date(session.ends_at)} />
       <main className={styles.main}>
         <div className={styles.editor}>
           <CodeEditor />
