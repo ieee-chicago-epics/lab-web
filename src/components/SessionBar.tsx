@@ -1,15 +1,6 @@
 import { useEffect, useState } from 'react'
-import type { StationStatus } from '../types/station'
+import { STATION_STATUS_LABELS, type StationStatus } from '../types/station'
 import styles from './SessionBar.module.css'
-
-const STATUS_LABELS: Record<StationStatus, string> = {
-  available: 'Available',
-  running: 'Running',
-  resetting: 'Resetting',
-  charging: 'Charging',
-  needs_attention: 'Needs attention',
-  offline: 'Offline',
-}
 
 type Props = {
   stationName: string
@@ -35,7 +26,7 @@ export default function SessionBar({ stationName, status, endsAt }: Props) {
   return (
     <header className={styles.bar}>
       <span className={styles.station}>Station: {stationName}</span>
-      <span className={`${styles.status} ${styles[status]}`}>{STATUS_LABELS[status]}</span>
+      <span className={`${styles.status} ${styles[status]}`}>{STATION_STATUS_LABELS[status]}</span>
       <span className={styles.timer} aria-label="Time remaining">
         {formatRemaining(endsAt.getTime() - now)}
       </span>

@@ -80,7 +80,9 @@ The full API is defined in the [`lab-server`](https://github.com/ieee-chicago-ep
 | `POST /sessions/{id}/reset-robot` | Send the robot home |
 | `WS /sessions/{id}/stream` | Live events: output, errors, run started/ended, station status, timer |
 
-Until the backend is ready, build against a **fake API** (mock responses in the frontend) that returns the same shapes.
+In development, `npm run dev` forwards every request under `/api` to the backend at `http://localhost:8000` (see `vite.config.ts`), so `/api/stations` reaches `GET /stations`. Start `lab-server` first (see its README). To use a backend somewhere else, run `API_URL=http://other-host:8000 npm run dev`.
+
+The API client lives in `src/api/client.ts`.
 
 ---
 

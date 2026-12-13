@@ -1,19 +1,52 @@
 import { useState } from 'react'
+import { createSession } from '../api/client'
+import { loadSession, saveSession } from '../api/savedSession'
+import { useStations } from '../api/useStations'
 import CodeEditor from '../components/CodeEditor'
+import JoinStation from '../components/JoinStation'
 import OutputPanel from '../components/OutputPanel'
 import SessionBar from '../components/SessionBar'
 import VideoPanel from '../components/VideoPanel'
+import type { LabSession } from '../types/api'
 import styles from './StudentPage.module.css'
 
-const FAKE_SESSION_MINUTES = 30
-
 export default function StudentPage() {
-  // Fake values until the backend session exists.
-  const [endsAt] = useState(() => new Date(Date.now() + FAKE_SESSION_MINUTES * 60_000))
+  const [session, setSession] = useState<LabSession | null>(loadSession)
+  const [joining, setJoining] = useState(false)
+  const [joinError, setJoinError] = useState<string | null>(null)
+  const { stations, error: stationsError } = useStations()
+
+  async function join() {
+    setJoining(true)
+    setJoinError(null)
+    try {
+      const newSession = await createSession()
+      saveSession(newSession)
+      setSession(newSession)
+    } catch (e) {
+      setJoinError((e as Error).message)
+    } finally {
+      setJoining(false)
+    }
+  }
+
+  if (!session) {
+    return (
+      <JoinStation
+        stations={stations}
+        stationsError={stationsError}
+        joining={joining}
+        joinError={joinError}
+        onJoin={join}
+      />
+    )
+  }
+
+  const status = stations?.find((s) => s.id === session.station_id)?.status ?? 'offline'
 
   return (
     <div className={styles.page}>
-      <SessionBar stationName="arm-1" status="available" endsAt={endsAt} />
+      <SessionBar stationName={session.station_id} status={status} endsAt={new Date(session.ends_at)} />
       <main className={styles.main}>
         <div className={styles.editor}>
           <CodeEditor />
