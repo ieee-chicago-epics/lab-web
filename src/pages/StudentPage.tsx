@@ -12,21 +12,21 @@ import styles from './StudentPage.module.css'
 
 export default function StudentPage() {
   const [session, setSession] = useState<LabSession | null>(loadSession)
-  const [joining, setJoining] = useState(false)
+  const [joiningId, setJoiningId] = useState<string | null>(null)
   const [joinError, setJoinError] = useState<string | null>(null)
   const { stations, error: stationsError } = useStations()
 
-  async function join() {
-    setJoining(true)
+  async function join(stationId: string) {
+    setJoiningId(stationId)
     setJoinError(null)
     try {
-      const newSession = await createSession()
+      const newSession = await createSession(stationId)
       saveSession(newSession)
       setSession(newSession)
     } catch (e) {
       setJoinError((e as Error).message)
     } finally {
-      setJoining(false)
+      setJoiningId(null)
     }
   }
 
@@ -35,7 +35,7 @@ export default function StudentPage() {
       <JoinStation
         stations={stations}
         stationsError={stationsError}
-        joining={joining}
+        joiningId={joiningId}
         joinError={joinError}
         onJoin={join}
       />
@@ -44,7 +44,7 @@ export default function StudentPage() {
 
   const station = stations?.find((s) => s.id === session.station_id)
   const status = station?.status ?? 'offline'
-  const stationName = station ? `${station.track_name} (${station.id})` : session.station_id
+  const stationName = station?.track_name ?? ''
 
   return (
     <div className={styles.page}>

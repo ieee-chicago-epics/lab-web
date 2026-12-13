@@ -36,6 +36,6 @@ export function getStations(): Promise<Station[]> {
   return request('GET', '/stations')
 }
 
-export function createSession(): Promise<LabSession> {
-  return request('POST', '/sessions')
+export function createSession(stationId: string): Promise<LabSession> {
+  return request('POST', '/sessions', { station_id: stationId })
 }

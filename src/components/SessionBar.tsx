@@ -25,7 +25,7 @@ export default function SessionBar({ stationName, status, endsAt }: Props) {
 
   return (
     <header className={styles.bar}>
-      <span className={styles.station}>Station: {stationName}</span>
+      <span className={styles.station}>{stationName}</span>
       <span className={`${styles.status} ${styles[status]}`}>{STATION_STATUS_LABELS[status]}</span>
       <span className={styles.timer} aria-label="Time remaining">
         {formatRemaining(endsAt.getTime() - now)}

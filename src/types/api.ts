@@ -6,6 +6,7 @@ export type Station = {
   id: string
   robot_type: string // track id, e.g. "arm"
   track_name: string // e.g. "Robotic Arm"
+  level: string // e.g. "Entry"
   status: StationStatus
 }
 
