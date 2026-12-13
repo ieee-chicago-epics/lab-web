@@ -21,6 +21,7 @@
 .available { background: #15803d; }
 .running { background: #1d4ed8; }
 .resetting { background: #b45309; }
+.charging { background: #7c3aed; }
 .needs_attention { background: #b91c1c; }
 .offline { background: #4b5563; }
 

@@ -1,17 +1,12 @@
 import { useEffect, useState } from 'react'
+import type { StationStatus } from '../types/station'
 import styles from './SessionBar.module.css'
-
-export type StationStatus =
-  | 'available'
-  | 'running'
-  | 'resetting'
-  | 'needs_attention'
-  | 'offline'
 
 const STATUS_LABELS: Record<StationStatus, string> = {
   available: 'Available',
   running: 'Running',
   resetting: 'Resetting',
+  charging: 'Charging',
   needs_attention: 'Needs attention',
   offline: 'Offline',
 }
