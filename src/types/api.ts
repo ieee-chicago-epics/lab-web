@@ -4,7 +4,8 @@ import type { StationStatus } from './station'
 
 export type Station = {
   id: string
-  robot_type: string
+  robot_type: string // track id, e.g. "arm"
+  track_name: string // e.g. "Robotic Arm"
   status: StationStatus
 }
 

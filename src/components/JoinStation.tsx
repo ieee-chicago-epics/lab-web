@@ -28,7 +28,7 @@ export default function JoinStation({ stations, stationsError, joining, joinErro
             {stations.map((s) => (
               <li key={s.id} className={styles.row}>
                 <span>
-                  <strong>{s.id}</strong> <span className={styles.muted}>({s.robot_type})</span>
+                  <strong>{s.track_name}</strong> <span className={styles.muted}>{s.id}</span>
                 </span>
                 <span className={`${styles.status} ${styles[s.status] ?? ''}`}>
                   {STATION_STATUS_LABELS[s.status] ?? s.status}

@@ -42,11 +42,13 @@ export default function StudentPage() {
     )
   }
 
-  const status = stations?.find((s) => s.id === session.station_id)?.status ?? 'offline'
+  const station = stations?.find((s) => s.id === session.station_id)
+  const status = station?.status ?? 'offline'
+  const stationName = station ? `${station.track_name} (${station.id})` : session.station_id
 
   return (
     <div className={styles.page}>
-      <SessionBar stationName={session.station_id} status={status} endsAt={new Date(session.ends_at)} />
+      <SessionBar stationName={stationName} status={status} endsAt={new Date(session.ends_at)} />
       <main className={styles.main}>
         <div className={styles.editor}>
           <CodeEditor />
