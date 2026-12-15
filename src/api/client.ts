@@ -42,6 +42,11 @@ export function createSession(trackId: string): Promise<LabSession> {
   return request('POST', '/sessions', { track_id: trackId })
 }
 
+/** Leave the session early. The backend stops the program and resets the robot. */
+export function endSession(sessionId: string): Promise<{ ok: boolean }> {
+  return request('POST', `/sessions/${sessionId}/end`)
+}
+
 function isCodeErrors(data: unknown): data is { errors: CodeError[] } {
   return typeof data === 'object' && data !== null && Array.isArray((data as { errors?: unknown }).errors)
 }
