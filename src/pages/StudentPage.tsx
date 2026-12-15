@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { createSession } from '../api/client'
 import { loadSession, saveSession } from '../api/savedSession'
 import CodeEditor from '../components/CodeEditor'
+import { STARTER_CODE } from '../components/starterCode'
 import JoinTrack from '../components/JoinTrack'
 import OutputPanel from '../components/OutputPanel'
 import SessionBar from '../components/SessionBar'
@@ -13,6 +14,8 @@ export default function StudentPage() {
   const [session, setSession] = useState<LabSession | null>(loadSession)
   const [joiningId, setJoiningId] = useState<string | null>(null)
   const [joinError, setJoinError] = useState<string | null>(null)
+  // The editor's current code. The Run button (#4) will read this.
+  const [code, setCode] = useState(STARTER_CODE)
 
   async function join(trackId: string) {
     setJoiningId(trackId)
@@ -43,7 +46,7 @@ export default function StudentPage() {
       <SessionBar stationName={session.track_name} endsAt={new Date(session.ends_at)} />
       <main className={styles.main}>
         <div className={styles.editor}>
-          <CodeEditor />
+          <CodeEditor code={code} onChange={setCode} />
         </div>
         <div className={styles.video}>
           <VideoPanel />
