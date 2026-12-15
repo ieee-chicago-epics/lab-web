@@ -16,6 +16,9 @@ export type LabSession = {
   video_url: string
 }
 
+// Why a session ended: the student pressed End session, or the time ran out.
+export type EndReason = 'left' | 'time_up'
+
 // Running code (see the Web API section of the lab-server README).
 
 export type CodeError = {

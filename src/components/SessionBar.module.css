@@ -30,3 +30,29 @@
   font-variant-numeric: tabular-nums;
   font-size: 1.1rem;
 }
+
+.error {
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+.end {
+  padding: 0.2rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f9fafb;
+  background: transparent;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.end:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.end:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

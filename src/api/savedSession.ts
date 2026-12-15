@@ -18,3 +18,7 @@ export function loadSession(): LabSession | null {
 export function saveSession(session: LabSession): void {
   localStorage.setItem(KEY, JSON.stringify(session))
 }
+
+export function clearSession(): void {
+  localStorage.removeItem(KEY)
+}
