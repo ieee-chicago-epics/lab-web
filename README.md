@@ -99,7 +99,7 @@ When everything is built, `lab-web` is the one website for the lab. It works on 
 | 5 | **Output panel** | Shows `print` output and errors live, as they arrive over the WebSocket. Clear it on each new run. |
 | 6 | **Validation errors** | If the backend rejects code (syntax error, blocked import), show the message clearly, with the line number. |
 | 7 | **Live video panel** | Plays the station's camera stream (WebRTC). Use a test stream until real cameras exist. |
-| 8 | **Session bar** | Countdown timer for the session, station name and station status (Available, Running, Resetting, Needs attention). |
+| 8 | **Session bar** | Countdown timer for the session, track name and station status (Available, Running, Resetting, Needs attention). |
 | 9 | **Reset robot button** | Asks the backend to send the robot back to its home position. |
 | 10 | **Session ended screen** | When time runs out: stop editing, show "Session ended", offer to download the code. |
 
@@ -144,7 +144,7 @@ The full API is defined in the [`lab-server`](https://github.com/ieee-chicago-ep
 | `POST /sessions/{id}/reset-robot` | Send the robot home |
 | `WS /sessions/{id}/stream` | Live events: output, errors, run started/ended, station status, timer |
 
-In development, `npm run dev` forwards every request under `/api` to the backend at `http://localhost:8000` (see `vite.config.ts`), so `/api/stations` reaches `GET /stations`. Start `lab-server` first (see its README). To use a backend somewhere else, run `API_URL=http://other-host:8000 npm run dev`.
+In development, `npm run dev` forwards every request under `/api` to the backend at `http://localhost:8000` (see `vite.config.ts`), so `/api/tracks` reaches `GET /tracks`. Start `lab-server` first (see its README). To use a backend somewhere else, run `API_URL=http://other-host:8000 npm run dev`.
 
 The API client lives in `src/api/client.ts`.
 
@@ -155,8 +155,8 @@ The API client lives in `src/api/client.ts`.
 ```
 lab-web/
 ├── src/
-│   ├── pages/          SignIn, StudentPage, SessionEnded
-│   ├── components/     CodeEditor, OutputPanel, VideoPanel, SessionBar, RunControls
+│   ├── pages/          StudentPage, StudentWorkspace (later: SignIn, SessionEnded)
+│   ├── components/     JoinTrack, CodeEditor, OutputPanel, VideoPanel, SessionBar, RunControls
 │   ├── api/            REST calls + WebSocket client (and a mock version)
 │   ├── types/          Shared TypeScript types matching the backend API
 │   └── main.tsx
@@ -183,7 +183,7 @@ npm install
 npm run dev
 ```
 
-`npm run dev` starts the Vite dev server and prints a local address (usually <http://localhost:5173>). Open it in Chrome; you should see the placeholder home page. The page reloads automatically when you edit a file.
+`npm run dev` starts the Vite dev server and prints a local address (usually <http://localhost:5173>). Open it in Chrome; you should see the three tracks to join. Start `lab-server` first, or the tracks can't load. The page reloads automatically when you edit a file.
 
 ### Other commands
 
@@ -201,7 +201,7 @@ Run and Stop use a **mock API** by default (code containing `oops` gives a synta
 VITE_USE_MOCK=false npm run dev
 ```
 
-The real backend cannot stream output to the browser yet, so with it a run stays "running" until you press Stop.
+The web app doesn't listen to the backend's live stream (`WS /sessions/{id}/stream`) yet, so with the real backend no output appears and a run stays "running" until you press Stop.
 
 ---
 
