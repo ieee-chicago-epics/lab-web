@@ -193,6 +193,16 @@ npm run dev
 | `npm run preview` | Serves the built `dist/` locally |
 | `npm run lint` | Runs the linter |
 
+### Mock or real backend
+
+Run and Stop use a **mock API** by default (code containing `oops` gives a syntax error on that line; anything else prints `hello` after a second). To use the real backend instead:
+
+```bash
+VITE_USE_MOCK=false npm run dev
+```
+
+The real backend cannot stream output to the browser yet, so with it a run stays "running" until you press Stop.
+
 ---
 
 ## Ground rules
